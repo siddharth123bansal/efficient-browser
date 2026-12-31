@@ -1,0 +1,1 @@
+{"baseUrl":"http://localhost:3000","steps":[{"action":"viewport","width":390,"height":844},{"action":"navigate","url":"/"},{"action":"visible","selector":{"role":"button","name":"Open menu"}},{"action":"viewport","width":1440,"height":900},{"action":"visible","selector":{"role":"navigation"}}]}

@@ -1,0 +1,1 @@
+{"baseUrl":"http://localhost:3000","steps":[{"action":"navigate","url":"/login"},{"action":"fill","selector":{"label":"Email"},"valueEnv":"TEST_EMAIL"},{"action":"fill","selector":{"label":"Password"},"valueEnv":"TEST_PASSWORD"},{"action":"click","selector":{"role":"button","name":"Sign in"}},{"action":"visible","selector":{"role":"heading","name":"Dashboard"}}]}

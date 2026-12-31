@@ -1,0 +1,1 @@
+{"baseUrl":"http://localhost:3000","steps":[{"action":"navigate","url":"/items/new"},{"action":"fill","selector":{"label":"Name"},"value":"Sample item"},{"action":"select","selector":{"label":"Category"},"value":"hardware"},{"action":"click","selector":{"role":"button","name":"Save"}},{"action":"visible","selector":{"text":"Item saved"}}]}

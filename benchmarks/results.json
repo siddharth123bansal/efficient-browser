@@ -1,0 +1,47 @@
+{
+  "node": "24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "playwright": "1.66.1",
+  "cli": "0.1.27",
+  "browser": "alternative local Chromium executable",
+  "methodology": "One cold run per method (new fixture each); toolCalls simulated agent action groups / CLI invocations / runner invocations; postcondition API verification common and not counted as agent calls; snapshots counted for simulated baseline, CLI stdout/stderr only excluding referenced files, no images loaded into context; estimatedTextTokens=ceil(textBytes/4), not Claude billing.",
+  "results": [
+    {
+      "label": "stepwise (simulated agent)",
+      "ms": 2502,
+      "correct": true,
+      "toolCalls": 6,
+      "screenshots": 6,
+      "outputBytes": 2853,
+      "imageBytes": 121370,
+      "estimatedTextTokens": 714
+    },
+    {
+      "label": "Playwright CLI interactive",
+      "ms": 6631,
+      "correct": false,
+      "error": "cli_command_failed"
+    },
+    {
+      "label": "batched workflow",
+      "ms": 1563,
+      "correct": true,
+      "toolCalls": 1,
+      "screenshots": 0,
+      "outputBytes": 243,
+      "imageBytes": 0,
+      "estimatedTextTokens": 61
+    },
+    {
+      "label": "direct HTTP (backend only)",
+      "ms": 36,
+      "correct": true,
+      "toolCalls": 1,
+      "screenshots": 0,
+      "outputBytes": 136,
+      "imageBytes": 0,
+      "estimatedTextTokens": 34
+    }
+  ]
+}

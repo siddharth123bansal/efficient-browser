@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {compact,settings,allowedUrl,httpUrl,authorizeWrite,named,envValue,boundedCollector,safeLabel} from '../scripts/common.mjs';
+import {runApi,lookup} from '../scripts/api-request.mjs';
+import {cdpEndpoint} from '../scripts/browser-session.mjs';
+import {runWorkflow} from '../scripts/run-workflow.mjs';
+import {fixture} from './fixture.mjs';
+test('all three modes and strict limits',()=>{assert.equal(settings().mode,'economy');assert.equal(settings({mode:'standard'}).maxEvents,20);assert.equal(settings({mode:'deep'}).maxEvents,60);assert.throws(()=>settings({maxOutputBytes:99}));assert.throws(()=>settings({mode:'unknown'}))});
+test('bounded compact result retains failure',()=>{const r=compact({status:'failed',errors:[{code:'failure',message:'x'.repeat(2000)}]},512);assert.ok(Buffer.byteLength(r)<=512);assert.equal(JSON.parse(r).status,'failed')});
+test('only scoped http URLs',()=>{assert.equal(allowedUrl('/api','https://example.test').pathname,'/api');assert.throws(()=>allowedUrl('https://else.test','https://example.test'));assert.throws(()=>httpUrl('https://a:b@example.test'));assert.throws(()=>httpUrl('file:///etc/passwd'))});
+test('remote mutations require explicit approval',()=>{assert.throws(()=>authorizeWrite(new URL('https://example.test'),{}));assert.doesNotThrow(()=>authorizeWrite(new URL('https://example.test'),{approvedRemoteWrites:true}));assert.doesNotThrow(()=>authorizeWrite(new URL('http://localhost:3000'),{}))});
+test('CDP only loopback and no credentials',()=>{assert.equal(cdpEndpoint('http://127.0.0.1:9222'),'http://127.0.0.1:9222/');assert.throws(()=>cdpEndpoint('http://0.0.0.0:9222'));assert.throws(()=>cdpEndpoint('ws://example.test:9222'));assert.throws(()=>cdpEndpoint('http://a:b@localhost:9222'))});
+test('session names cannot escape storage',()=>{assert.equal(named('test-1'),'test-1');assert.throws(()=>named('../secret'));assert.throws(()=>named('a/b'))});
+test('secrets never echoed by labels and missing env',()=>{assert.equal(safeLabel('password example'),'[redacted]');assert.throws(()=>envValue('NONEXISTENT_EFFICIENT_BROWSER_SECRET'));assert.throws(()=>envValue('not valid'))});
+test('collector preserves counts',()=>{const b=boundedCollector(2);for(let i=0;i<5;i++)b.add(i);assert.deepEqual(b.result(),{total:5,items:[0,1],omitted:3})});
+test('own-property JSON lookup only',()=>{assert.equal(lookup({a:[{b:1}]},'a.0.b'),1);assert.equal(lookup({},'constructor'),undefined)});
+test('real HTTP status, response limits, GraphQL and error results',async()=>{const f=await fixture();try{
+  assert.equal((await runApi({url:f.baseUrl+'/api/health',expectJson:{ok:true}})).status,'passed');
+  assert.equal((await runApi({url:f.baseUrl+'/api/health',expectJson:{ok:false}})).status,'failed');
+  assert.equal((await runApi({url:f.baseUrl+'/missing'})).status,'failed');
+  assert.equal((await runApi({url:f.baseUrl+'/api/graphql',graphql:true})).status,'failed');
+  await assert.rejects(runApi({url:f.baseUrl+'/api/huge',expectJson:{text:'x'},maxBodyBytes:100}),/response_limit_exceeded/);
+  await assert.rejects(runApi({url:f.baseUrl+'/api/health',headers:{Authorization:'secret'}}),/sensitive_header/);
+  await assert.rejects(runApi({url:'https://example.test',method:'DELETE'}),/remote_write/);
+}finally{await f.close()}});
+test('unsafe trace and missing steps rejected before launching',async()=>{await assert.rejects(runWorkflow({baseUrl:'http://localhost',mode:'economy',trace:true,steps:[{action:'visible'}]}),/trace_requires/);await assert.rejects(runWorkflow({baseUrl:'http://localhost',steps:[]}),/invalid_steps/)});

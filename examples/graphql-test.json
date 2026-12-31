@@ -1,0 +1,1 @@
+{"url":"http://localhost:3000/graphql","method":"POST","graphql":true,"body":{"query":"query Health { health }"},"expectJson":{"data.health":true}}
