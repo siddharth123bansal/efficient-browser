@@ -59,3 +59,7 @@ Remove only the installed efficient-browser directory after confirming the path.
 
 ### License
 The project's original code and documentation are licensed under the [MIT License](LICENSE). Third-party dependencies remain subject to their own licenses. Repository visibility and npm package publishing settings are unchanged.
+
+### Community and responsible use
+- [Code of Conduct](CODE_OF_CONDUCT.md): standards for participation, confidential reporting and fair moderation.
+- [Responsible Use](RESPONSIBLE_USE.md): permission, privacy, safety and truthful verification guidelines for automation. These guidelines do not add restrictions to the MIT license.

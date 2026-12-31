@@ -13,7 +13,7 @@ if [[ -e "$dest" || -L "$dest" ]]; then echo "Already exists: $dest. Back up or 
 mkdir -p -- "$parent"
 stage="$(mktemp -d "$parent/.efficient-browser-stage-XXXXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
-for file in SKILL.md README.md LICENSE package.json package-lock.json .gitignore install.ps1 install.sh scripts references examples tests benchmarks; do cp -R -- "$root/$file" "$stage/"; done
+for file in SKILL.md README.md LICENSE CODE_OF_CONDUCT.md RESPONSIBLE_USE.md package.json package-lock.json .gitignore install.ps1 install.sh scripts references examples tests benchmarks; do cp -R -- "$root/$file" "$stage/"; done
 (
   cd "$stage"
   npm ci --omit=dev --ignore-scripts --no-audit --no-fund
