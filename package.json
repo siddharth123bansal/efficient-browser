@@ -1,1 +1,22 @@
-{"name":"efficient-browser","version":"1.0.0","private":true,"type":"module","description":"Low-context Claude Code browser skill","engines":{"node":">=22"},"scripts":{"test":"node --test tests/*.test.mjs","test:browser":"node --test tests/browser.integration.mjs","benchmark":"node benchmarks/run.mjs"},"dependencies":{"playwright":"1.66.1"},"devDependencies":{"@playwright/cli":"0.1.27"}}
+{
+  "name": "efficient-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Low-context Claude Code browser skill",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser.integration.mjs",
+    "benchmark": "node benchmarks/run.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@playwright/cli": "0.1.27"
+  },
+  "license": "MIT"
+}
