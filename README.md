@@ -1,7 +1,7 @@
 # efficient-browser
 A personal Claude Code Agent Skill for reducing browser automation context costs, not disabling browser capabilities. Uses HTTP first, then existing tests, batched Playwright scripts, CLI exploration, targeted DevTools, and the Claude Chrome extension last. No extra MCP server. One dependency in production; Node.js 22+; Windows 11 and Ubuntu, npm (pnpm application repos are supported).
 
-**Installation:** clone this private repository with your authenticated GitHub client, or extract its ZIP. Claude Code recognizes SKILL.md in the personal skill directory; no settings or other skills are altered. Node 22+, npm and Claude Code installed.
+**Installation:** clone this public repository or download and extract its [source ZIP](https://github.com/siddharth123bansal/efficient-browser/archive/refs/heads/main.zip). No GitHub sign-in is required to clone the public repo. Claude Code recognizes SKILL.md in the personal skill directory; no settings or other skills are altered. Node 22+, npm and Claude Code installed.
 
 ### Windows PowerShell
 ```powershell
@@ -48,7 +48,7 @@ npm test
 npm run test:browser
 npm run benchmark
 ```
-The benchmark uses local fixture data, not real sites. Read [results](benchmarks/REPORT.md). Output-size estimates are not actual Claude tokens. Real Chrome extension usage varies; no guaranteed savings. Windows installer reviewed but requires running on Windows for full verification. GitHub Actions provides repeatable tests.
+The benchmark uses local fixture data, not real sites. Read [results](benchmarks/REPORT.md). Output-size estimates are not actual Claude tokens. Real Chrome extension usage varies; no guaranteed savings. Windows installer reviewed but requires running on Windows for full verification. [GitHub Actions](https://github.com/siddharth123bansal/efficient-browser/actions/runs/52988929298) verified all 16 original tests on Windows and Ubuntu.
 
 ### Uninstall/update
 Remove only the installed efficient-browser directory after confirming the path. On Windows: `Remove-Item -LiteralPath "$HOME\.claude\skills\efficient-browser" -Recurse`. On Ubuntu: `rm -r -- "$HOME/.claude/skills/efficient-browser"`. If using CLAUDE_CONFIG_DIR adjust path. Restart/reload Claude. Private state in ~/.efficient-browser is not deleted by uninstall; remove specific expired states/profiles/artifacts separately. Optional CLI uninstall `npm uninstall -g @playwright/cli` only if not used elsewhere. Never remove other skills/settings. For upgrade, rename existing directory out of skills before reinstalling; review new version.
@@ -58,7 +58,7 @@ Remove only the installed efficient-browser directory after confirming the path.
 - [Playwright CLI](https://github.com/microsoft/playwright-cli), [Playwright Test](https://playwright.dev/docs/intro), [authentication](https://playwright.dev/docs/auth), [API testing](https://playwright.dev/docs/api-testing), [browser connection](https://playwright.dev/docs/api/class-browsertype), [Chrome remote debugging](https://developer.chrome.com/blog/remote-debugging-port).
 
 ### License
-The project's original code and documentation are licensed under the [MIT License](LICENSE). Third-party dependencies remain subject to their own licenses. Repository visibility and npm package publishing settings are unchanged.
+The project's original code and documentation are licensed under the [MIT License](LICENSE). Third-party dependencies remain subject to their own licenses. The GitHub repository is public; npm publishing remains disabled.
 
 ### Community and responsible use
 - [Code of Conduct](CODE_OF_CONDUCT.md): standards for participation, confidential reporting and fair moderation.
