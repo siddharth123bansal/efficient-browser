@@ -56,3 +56,6 @@ Remove only the installed efficient-browser directory after confirming the path.
 ### Official references (checked December 31, 2026)
 - [Claude Code Agent Skills](https://code.claude.com/docs/en/skills), [permissions](https://code.claude.com/docs/en/permissions), [Agent Skills specification](https://agentskills.io/specification).
 - [Playwright CLI](https://github.com/microsoft/playwright-cli), [Playwright Test](https://playwright.dev/docs/intro), [authentication](https://playwright.dev/docs/auth), [API testing](https://playwright.dev/docs/api-testing), [browser connection](https://playwright.dev/docs/api/class-browsertype), [Chrome remote debugging](https://developer.chrome.com/blog/remote-debugging-port).
+
+### License
+The project's original code and documentation are licensed under the [MIT License](LICENSE). Third-party dependencies remain subject to their own licenses. Repository visibility and npm package publishing settings are unchanged.

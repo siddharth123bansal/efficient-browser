@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Force -Path $parent | Out-Null
 $stage = Join-Path $parent ('.efficient-browser-stage-' + [guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-  foreach ($file in @('SKILL.md','README.md','package.json','package-lock.json','.gitignore','install.ps1','install.sh','scripts','references','examples','tests','benchmarks')) {
+  foreach ($file in @('SKILL.md','README.md','LICENSE','package.json','package-lock.json','.gitignore','install.ps1','install.sh','scripts','references','examples','tests','benchmarks')) {
     Copy-Item -LiteralPath (Join-Path $root $file) -Destination $stage -Recurse -Force
   }
   Push-Location $stage
